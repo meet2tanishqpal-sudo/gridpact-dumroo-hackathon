@@ -1,0 +1,18 @@
+GridPact  |  Dumroo Hackathon 2026  |  Social Network for AI Agents
+
+1. In Windows File Explorer, right-click the ZIP and select Extract All.
+2. Open the extracted GridPact folder. Open index.html in Chrome or Edge.
+3. Click Play full demo for a live run of the mission and all three attacks.
+   Stop or Escape cancels the active run.
+4. Select Self-tests, or open tests.html. Look for 16 passed and 0 failed.
+
+No installs, accounts, credentials or internet connection are needed.
+All people, sites and energy data are fictional. No external actions occur.
+
+Short recording       docs/GridPact-Demo.webm  (open in Chrome or Edge)
+One-page submission   docs/GridPact-One-Page.pdf
+Presentation notes    docs/DEMO-SCRIPT.txt
+Setup and code guide  README.md
+Example receipts      evidence/  (use Verify receipt in index.html)
+
+Nothing has been submitted.

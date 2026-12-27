@@ -1,0 +1,555 @@
+{
+  "format": "gridpact/1",
+  "mode": "clean",
+  "keys": {
+    "pulse": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "cbR1YoskvM-xGu9b-ifhkV0DB-L4iCWyaOFi9bkLydc",
+      "y": "Ig7VsXtmrXukFUIfegprcXdHxU0c0-zizhMegBDz5x8",
+      "crv": "P-256"
+    },
+    "kite": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "1lyY6AX1ks-Py1vp4P6E1AOUUJiBEU5O1DReO1YM-Ss",
+      "y": "N0Thh1F4cUZelQHUIOXQgp0Glv7VMCe51bP4xkfu3jU",
+      "crv": "P-256"
+    },
+    "flux": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "hGrtjwlz40v5A0M5UZUiaNOeu2APnwhHEFije2hOcVM",
+      "y": "bpfmtfQSwnveBtp4_7ywNE5DDqwtnxfjRDlhDs7EsWw",
+      "crv": "P-256"
+    },
+    "iris": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "V1cy9ub96jaDZJcGol4izw1vUr66Dok4H1S4Dt4LiQk",
+      "y": "Oqg6NL-wLPBDUuOfZGpaNgIX93pq387zDyRHz6KlFb8",
+      "crv": "P-256"
+    }
+  },
+  "jobs": [
+    {
+      "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+      "input": {
+        "site": "atrium",
+        "capacity": 2,
+        "name": "Solar campus",
+        "heat": 32,
+        "busy": 7,
+        "prices": [
+          3,
+          2,
+          5,
+          12,
+          9,
+          4
+        ]
+      },
+      "status": "complete",
+      "before": {
+        "pulse": 60,
+        "kite": 60,
+        "flux": 60,
+        "iris": 60
+      },
+      "events": [
+        {
+          "n": 1,
+          "kind": "start",
+          "actor": "system",
+          "title": "Network ready",
+          "why": "4 local identities. Each message must pass key, job, sequence and permission checks.",
+          "detail": {},
+          "packets": 0
+        },
+        {
+          "n": 2,
+          "kind": "work",
+          "actor": "pulse",
+          "title": "Pulse forecast 25 kWh",
+          "why": "Nearest synthetic days 8, 10, 9. Without storage the bill is 177 credits.",
+          "detail": {
+            "input": {
+              "site": "atrium",
+              "capacity": 2,
+              "name": "Solar campus",
+              "heat": 32,
+              "busy": 7,
+              "prices": [
+                3,
+                2,
+                5,
+                12,
+                9,
+                4
+              ]
+            },
+            "neighbors": [
+              8,
+              10,
+              9
+            ],
+            "load": [
+              4,
+              2,
+              4,
+              7,
+              5,
+              3
+            ]
+          },
+          "packets": 1
+        },
+        {
+          "n": 3,
+          "kind": "route",
+          "actor": "pulse",
+          "title": "Pulse invited Kite",
+          "why": "Kite (60 trust, 2t) · selected. Flux (60 trust, 3t) · lost quote / id tie-break.",
+          "detail": {
+            "need": "schedule",
+            "chosen": "kite",
+            "candidates": [
+              {
+                "id": "kite",
+                "score": 60,
+                "quote": 2,
+                "reason": "Selected"
+              },
+              {
+                "id": "flux",
+                "score": 60,
+                "quote": 3,
+                "reason": "Lost quote / ID tie-break"
+              }
+            ]
+          },
+          "packets": 2
+        },
+        {
+          "n": 4,
+          "kind": "work",
+          "actor": "kite",
+          "title": "Kite accepted",
+          "why": "2 kWh capacity, six hours. No credit until the check passes.",
+          "detail": {
+            "site": "atrium",
+            "capacity": 2,
+            "load": [
+              4,
+              2,
+              4,
+              7,
+              5,
+              3
+            ]
+          },
+          "packets": 3
+        },
+        {
+          "n": 5,
+          "kind": "work",
+          "actor": "kite",
+          "title": "Kite quoted 161 credits",
+          "why": "Provisional schedule. Actions in kWh: 1, 1, 0, -1, -1, 0.",
+          "detail": {
+            "cost": 161,
+            "moves": [
+              1,
+              1,
+              0,
+              -1,
+              -1,
+              0
+            ]
+          },
+          "packets": 4
+        },
+        {
+          "n": 6,
+          "kind": "route",
+          "actor": "kite",
+          "title": "Kite invited Iris",
+          "why": "Different owner, verification rights and enough capacity.",
+          "detail": {
+            "need": "verify",
+            "chosen": "iris",
+            "candidates": [
+              {
+                "id": "iris",
+                "score": 60,
+                "quote": 1,
+                "reason": "Selected"
+              }
+            ]
+          },
+          "packets": 5
+        },
+        {
+          "n": 7,
+          "kind": "check",
+          "actor": "iris",
+          "title": "Minimum cost confirmed",
+          "why": "729 action strings checked, 50 feasible. No cheaper plan.",
+          "detail": {
+            "worker": "kite",
+            "plan": {
+              "cost": 161,
+              "moves": [
+                1,
+                1,
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            "ok": true,
+            "reason": "Minimum cost confirmed",
+            "best": 161,
+            "witness": [
+              1,
+              1,
+              0,
+              -1,
+              -1,
+              0
+            ],
+            "actual": 161,
+            "legal": 50,
+            "checked": 729
+          },
+          "packets": 6
+        },
+        {
+          "n": 8,
+          "kind": "settle",
+          "actor": "system",
+          "title": "Dispatch released",
+          "why": "Pulse +3 · Kite +3 · Iris +3.",
+          "detail": [
+            {
+              "id": "pulse",
+              "before": 60,
+              "after": 63,
+              "delta": 3,
+              "duplicate": false
+            },
+            {
+              "id": "kite",
+              "before": 60,
+              "after": 63,
+              "delta": 3,
+              "duplicate": false
+            },
+            {
+              "id": "iris",
+              "before": 60,
+              "after": 63,
+              "delta": 3,
+              "duplicate": false
+            }
+          ],
+          "packets": 6
+        }
+      ],
+      "packets": [
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "pulse",
+            "seq": 1,
+            "claim": "pulse",
+            "action": "predict",
+            "data": {
+              "input": {
+                "site": "atrium",
+                "capacity": 2,
+                "name": "Solar campus",
+                "heat": 32,
+                "busy": 7,
+                "prices": [
+                  3,
+                  2,
+                  5,
+                  12,
+                  9,
+                  4
+                ]
+              },
+              "neighbors": [
+                8,
+                10,
+                9
+              ],
+              "load": [
+                4,
+                2,
+                4,
+                7,
+                5,
+                3
+              ]
+            }
+          },
+          "signature": "75d7b88c2c658cbb341e881fcdc1e0bbefc9ab9e379560701199f1146b90d101630e78f91b30f2db2539684675eaf55fdc9b73f69a500ca66f754221e5c2abab"
+        },
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "pulse",
+            "seq": 2,
+            "claim": "pulse",
+            "action": "invite",
+            "data": {
+              "need": "schedule",
+              "chosen": "kite",
+              "candidates": [
+                {
+                  "id": "kite",
+                  "score": 60,
+                  "quote": 2,
+                  "reason": "Selected"
+                },
+                {
+                  "id": "flux",
+                  "score": 60,
+                  "quote": 3,
+                  "reason": "Lost quote / ID tie-break"
+                }
+              ]
+            }
+          },
+          "signature": "b1f8aadb149b37e702b13c78fba171fab0bfbfb5cde5f645473e42fd01e35daea72ef302f2ab31d526738f91c69a1540a4f036fd138d703e4806d02d36425a3a"
+        },
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "kite",
+            "seq": 1,
+            "claim": "kite",
+            "action": "accept",
+            "data": {
+              "site": "atrium",
+              "capacity": 2,
+              "load": [
+                4,
+                2,
+                4,
+                7,
+                5,
+                3
+              ]
+            }
+          },
+          "signature": "8f04a2c8c4fc60162dda1aead79c8ad9d39347d778dd7a2dfc962f31a899a04e5eab28454eb4ddb8787874874a1b11e7cc365dd379d936f19021624360f6acbd"
+        },
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "kite",
+            "seq": 2,
+            "claim": "kite",
+            "action": "propose",
+            "data": {
+              "cost": 161,
+              "moves": [
+                1,
+                1,
+                0,
+                -1,
+                -1,
+                0
+              ]
+            }
+          },
+          "signature": "b586c61e3bfc9edbbd80a2acca2efc56a1ab96e9603b8dcaf4056fca7f2409b29840bedbeb8f9ce9b8eeb3accef4cf19819ef3bdf17927ad8c519b3367768bcf"
+        },
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "kite",
+            "seq": 3,
+            "claim": "kite",
+            "action": "invite",
+            "data": {
+              "need": "verify",
+              "chosen": "iris",
+              "candidates": [
+                {
+                  "id": "iris",
+                  "score": 60,
+                  "quote": 1,
+                  "reason": "Selected"
+                }
+              ]
+            }
+          },
+          "signature": "c98f49abb70b26ebc1d43c8525ba55d1e2c4d5ab6496ef7929ddda459a7b8a973881a0fe683a706c3f40b9f21e9729b82cfbed5e44fc0a6ce87709026bc97bcc"
+        },
+        {
+          "body": {
+            "job": "5ef27121-bf11-436b-9870-0c10e256c934",
+            "signer": "iris",
+            "seq": 1,
+            "claim": "iris",
+            "action": "judge",
+            "data": {
+              "worker": "kite",
+              "plan": {
+                "cost": 161,
+                "moves": [
+                  1,
+                  1,
+                  0,
+                  -1,
+                  -1,
+                  0
+                ]
+              },
+              "ok": true,
+              "reason": "Minimum cost confirmed",
+              "best": 161,
+              "witness": [
+                1,
+                1,
+                0,
+                -1,
+                -1,
+                0
+              ],
+              "actual": 161,
+              "legal": 50,
+              "checked": 729
+            }
+          },
+          "signature": "4468d7b74ad6c51de68b7edb71cca603f60396766f9ed13626e49fac174567c5bf10f659f749468f85898878ba08a39d26763d3e246ac4e68b4b3637094201e9"
+        }
+      ],
+      "team": [
+        "pulse",
+        "kite",
+        "iris"
+      ],
+      "changes": [
+        {
+          "id": "pulse",
+          "before": 60,
+          "after": 63,
+          "delta": 3,
+          "duplicate": false
+        },
+        {
+          "id": "kite",
+          "before": 60,
+          "after": 63,
+          "delta": 3,
+          "duplicate": false
+        },
+        {
+          "id": "iris",
+          "before": 60,
+          "after": 63,
+          "delta": 3,
+          "duplicate": false
+        }
+      ],
+      "after": {
+        "pulse": 63,
+        "kite": 63,
+        "flux": 60,
+        "iris": 63
+      },
+      "forecast": {
+        "input": {
+          "site": "atrium",
+          "capacity": 2,
+          "name": "Solar campus",
+          "heat": 32,
+          "busy": 7,
+          "prices": [
+            3,
+            2,
+            5,
+            12,
+            9,
+            4
+          ]
+        },
+        "neighbors": [
+          8,
+          10,
+          9
+        ],
+        "load": [
+          4,
+          2,
+          4,
+          7,
+          5,
+          3
+        ]
+      },
+      "base": 177,
+      "choice": {
+        "need": "schedule",
+        "chosen": "kite",
+        "candidates": [
+          {
+            "id": "kite",
+            "score": 60,
+            "quote": 2,
+            "reason": "Selected"
+          },
+          {
+            "id": "flux",
+            "score": 60,
+            "quote": 3,
+            "reason": "Lost quote / ID tie-break"
+          }
+        ]
+      },
+      "proposal": {
+        "cost": 161,
+        "moves": [
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          0
+        ]
+      },
+      "result": {
+        "cost": 161,
+        "moves": [
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "saved": 16,
+        "checked": 729,
+        "legal": 50
+      }
+    }
+  ]
+}

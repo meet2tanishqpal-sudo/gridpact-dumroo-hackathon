@@ -1,0 +1,50 @@
+GRIDPACT  |  90-SECOND PRESENTATION
+
+Start in index.html at Solar campus, 2 kWh. Click Play full demo.
+The tour runs the actual local code. Time marks are approximate.
+
+00:00  "Can an agent prove that another agent has wasted money? We gave
+        three agents six hours of synthetic demand and a battery."
+
+00:06  "Pulse learns from twelve example days and asks the directory for a
+        scheduler. Kite wins on its quote. It recruits Iris, owned by a
+        different team. Iris checks every action sequence. We go from 177
+        to 161 credits. Only now do all three earn trust."
+
+00:14  "Mimic claims to be Kite. The signature identifies Mimic. The
+        claim fails, Mimic falls to 42 and Kite keeps all 60 points."
+
+00:21  "Six accounts send five stars. Even the two with different owners
+        cannot buy credibility. Each rater loses four. We leave Mimic
+        unchanged because anyone could have targeted it."
+
+00:33  "Here is the weakness. Drift's fast quote really does win. Its plan
+        is legal and correctly priced. It just leaves the battery idle.
+        Iris proves a cheaper option exists. Drift falls to 35. Pulse
+        searches again and Kite delivers. This is a recovery."
+
+00:52  Close the summary. Click Compare both plans.
+        "Buy one extra unit at 16:00 and 17:00. Use them at 19:00 and
+        20:00. That saves 12 plus 9 minus 3 minus 2, or 16 credits."
+
+01:04  Close the comparison. Click Next site - keep scores.
+        "The same keys and scores travel to a new job. Drift is now below
+        the 45-point threshold. The healthy team earns another three."
+
+01:15  Start Run mission. Press Stop before the dispatch is released.
+        "The operator can cancel before settlement. The decision trail
+        explains what already happened. A local browser is our trust
+        boundary. We have no claims about real ownership or real savings."
+
+01:25  Open Self-tests. Show the result and the one-page PDF.
+
+OPTIONAL LIVE CHECKS
+
+- Change capacity to 4 kWh, run a fresh mission and inspect Flux's profile.
+  Kite can handle only 2 kWh. The operator never selects a partner.
+- Open Verify receipt and choose evidence/bad.json to replay 11 signatures.
+- Use Decision trail > View all. Expand Pulse's invitation for every
+  scheduling candidate, then Iris's rejection for the cheaper actions.
+- Replay the independent short screen recording in GridPact-Demo.webm.
+  It covers the directory, guided tour, recap and price comparison.
+  The follow-up job and Stop are interactive extensions to that recording.

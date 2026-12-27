@@ -1,0 +1,17 @@
+PASS Three distinct owners deliver a six-hour minimum 
+PASS Capacity changes the selected partner without user selection 
+PASS Discovery enforces rights, owner separation, reputation and no-match 
+PASS Every site and battery size agrees with the exhaustive checker 
+PASS Checker catches bad rates, capacity, false totals, missing and idle work 
+PASS Impersonation penalizes the authenticated liar and spares Kite 
+PASS Six signed five-star reviews cannot mint points, even across owners 
+PASS Bad work is actually accepted, disproved, penalized and rerouted 
+PASS Repeated input cannot farm rewards, even with a new job ID 
+PASS Gate rejects altered signatures, a forged signer, wrong jobs and replay 
+PASS A real scheduler signature cannot authorize a verdict 
+PASS Stop at the last boundary prevents output and payout 
+PASS Stop during recovery preserves the strike but pays nobody 
+PASS Concurrent starts fail closed and a waiting job can be cancelled 
+PASS Export replay detects edited totals, reasons and signed bodies 
+PASS All twelve missions recover from the bad worker 
+16 passed, 0 failed | v25.9.0 win32

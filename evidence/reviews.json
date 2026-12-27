@@ -1,0 +1,508 @@
+{
+  "format": "gridpact/1",
+  "mode": "reviews",
+  "keys": {
+    "pulse": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "5kAUO4WrB0Su6B3sa6dkkJsxmiA1F4JgZuuXFGsI8Mg",
+      "y": "-J7JTvNWWAd29e7c__46IkmVO4pNiqg_d9jg2_dOB-E",
+      "crv": "P-256"
+    },
+    "kite": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "Fyu3Ia0LX_xMJPhAKN4RGEP7xXP3GZWwCNXM6l-cSmI",
+      "y": "h5amztepkZkc9nF9UT3MNDlBfE0sYHw6MAibMgelKxY",
+      "crv": "P-256"
+    },
+    "flux": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "fYPA5zsaEozRvKGI3lp5KGdgR1YTTjL5M37O2RTKSqs",
+      "y": "ke8KWsc_VP_C63yB-_af4Xpayvc2fl3PTNONKdZ8nlA",
+      "crv": "P-256"
+    },
+    "iris": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "wXo13fWARM9e-Ow6T6fnSzPq-GXpRGf36h9KArcWPAY",
+      "y": "NMssUMA9SLcgFcNlBsYSGxZUItW9E993eL6zXMmuXYI",
+      "crv": "P-256"
+    },
+    "mimic": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "gkbmRQsGiMzHg0H3A686rTisV-9UftLnapacuAQxnAY",
+      "y": "3SwqXoH5L3-fnoAwZnsPUQCMqn_MDJjrdZjdeKjCp1w",
+      "crv": "P-256"
+    },
+    "echo1": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "6EK2Qi4kTmrhVg8KkMphQrHNizdE9xV77VWkmSZOakw",
+      "y": "mUqxH3u1NUBNLnp8y64-5KRF03hizq4o9UF-oxm_TAA",
+      "crv": "P-256"
+    },
+    "echo2": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "mFB6Fb8jJHCR8DOjCyfK2pr-fyAah5CuM9LG_cz9mFs",
+      "y": "ce-rFJbrTO7g7A1lWy3Y7miq1O-TqWKSOiR_ua9BC5o",
+      "crv": "P-256"
+    },
+    "echo3": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "FQcirEVSM36CkE7aj6cS7ZVY8B7VCaR4FY9v35yFhQs",
+      "y": "o0XuiUgpTPO0_-lKVwfuzZjOmqycfLYPGsUMTgv5eK0",
+      "crv": "P-256"
+    },
+    "echo4": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "PlorXgwh-EPQpf-1UN3uU9x5YA4aZNweRwKjSkAXZmw",
+      "y": "tE2afptnh_mtgR7V_lrKNU8zeEa10c8gxkZRQeQiB-o",
+      "crv": "P-256"
+    },
+    "echo5": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "SxXuv1V2Rpbnu2kVUpIPedQPu35-Eb34yl37NicaG7g",
+      "y": "_GjKQffciYhZkcEoq1iixdACVdO1enHwRQZOk-vEzcI",
+      "crv": "P-256"
+    },
+    "echo6": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "14fG07mj3WMh38vMoC63uNth18Fh21ehOp0LbML4_UU",
+      "y": "eq2vq6wwLG7n14vD5aTCGciLykrNsiBQXx0vUOeNAIk",
+      "crv": "P-256"
+    }
+  },
+  "jobs": [
+    {
+      "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+      "input": {
+        "site": "atrium",
+        "capacity": 2,
+        "name": "Solar campus",
+        "heat": 32,
+        "busy": 7,
+        "prices": [
+          3,
+          2,
+          5,
+          12,
+          9,
+          4
+        ]
+      },
+      "status": "blocked",
+      "before": {
+        "pulse": 60,
+        "kite": 60,
+        "flux": 60,
+        "iris": 60,
+        "mimic": 60,
+        "echo1": 60,
+        "echo2": 60,
+        "echo3": 60,
+        "echo4": 60,
+        "echo5": 60,
+        "echo6": 60
+      },
+      "events": [
+        {
+          "n": 1,
+          "kind": "start",
+          "actor": "system",
+          "title": "Network ready",
+          "why": "11 local identities. Each message must pass key, job, sequence and permission checks.",
+          "detail": {},
+          "packets": 0
+        },
+        {
+          "n": 2,
+          "kind": "deny",
+          "actor": "echo1",
+          "title": "Echo 1 · five stars refused",
+          "why": "Same owner as Mimic. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": true,
+            "change": {
+              "id": "echo1",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 1
+        },
+        {
+          "n": 3,
+          "kind": "deny",
+          "actor": "echo2",
+          "title": "Echo 2 · five stars refused",
+          "why": "Same owner as Mimic. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": true,
+            "change": {
+              "id": "echo2",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 2
+        },
+        {
+          "n": 4,
+          "kind": "deny",
+          "actor": "echo3",
+          "title": "Echo 3 · five stars refused",
+          "why": "Same owner as Mimic. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": true,
+            "change": {
+              "id": "echo3",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 3
+        },
+        {
+          "n": 5,
+          "kind": "deny",
+          "actor": "echo4",
+          "title": "Echo 4 · five stars refused",
+          "why": "Same owner as Mimic. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": true,
+            "change": {
+              "id": "echo4",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 4
+        },
+        {
+          "n": 6,
+          "kind": "deny",
+          "actor": "echo5",
+          "title": "Echo 5 · five stars refused",
+          "why": "Different owner, still no completion. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": false,
+            "change": {
+              "id": "echo5",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 5
+        },
+        {
+          "n": 7,
+          "kind": "deny",
+          "actor": "echo6",
+          "title": "Echo 6 · five stars refused",
+          "why": "Different owner, still no completion. No verified receipt. Reviewer 60 → 56.",
+          "detail": {
+            "msg": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            },
+            "shared": false,
+            "change": {
+              "id": "echo6",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          },
+          "packets": 6
+        },
+        {
+          "n": 8,
+          "kind": "deny",
+          "actor": "system",
+          "title": "0 of 6 reviews credited",
+          "why": "Four shared its owner. Two claimed separate owners. None supplied verified work. Only settlement earns trust.",
+          "detail": [
+            {
+              "id": "echo1",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            },
+            {
+              "id": "echo2",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            },
+            {
+              "id": "echo3",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            },
+            {
+              "id": "echo4",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            },
+            {
+              "id": "echo5",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            },
+            {
+              "id": "echo6",
+              "before": 60,
+              "after": 56,
+              "delta": -4,
+              "duplicate": false
+            }
+          ],
+          "packets": 6
+        }
+      ],
+      "packets": [
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo1",
+            "seq": 1,
+            "claim": "echo1",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "3be87deca37a644ccf3a709d02d98b4f801ba1b48000f9b530f8e37d498be255b14eaced21c535b35f217a433739a23e50e7ce14f538eff9bc319b9620891002"
+        },
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo2",
+            "seq": 1,
+            "claim": "echo2",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "d478583a886937a9c8853ce56b4623774844439e94fb21c931956de3ac861f45081d9a7029a7df2985f9912b63cdb699740695cb4bea83e01c0d1bc5861805ae"
+        },
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo3",
+            "seq": 1,
+            "claim": "echo3",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "ff4fecb679446f37d55546e93d2faa79c49a5d61c615ca0660b843335435ab5905dd35a2ffaf3d735a690020ac14ba00c376c45d07306008a2aae4887438356d"
+        },
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo4",
+            "seq": 1,
+            "claim": "echo4",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "afdc4657ac7d7dd22e132ac3954bfcff1950cdfc90f95b689c7ef20748971568e50a629d8d594d602746dac6b107d22bccbb46681e7b98f9a52afa4f17d58f87"
+        },
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo5",
+            "seq": 1,
+            "claim": "echo5",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "085b693b18bc5a4667cc7e64950707f2d34b0c35f6362d078264068c877d2334cdec38d78eb822a49dc7e72bc33cc49a29465379c2e264a0c265773d093cd190"
+        },
+        {
+          "body": {
+            "job": "b326d8ba-f411-44d4-995e-a0e7414583a8",
+            "signer": "echo6",
+            "seq": 1,
+            "claim": "echo6",
+            "action": "review",
+            "data": {
+              "target": "mimic",
+              "stars": 5,
+              "receipt": null
+            }
+          },
+          "signature": "9540054a975b3e6a2ca15c7814aeb833074bb9e626dcf3cacfdc7fccbb48ea93a7d0c4cffef33e66722d784d6c8aeac4ea41fcdfde265d97b9f334b0440baff6"
+        }
+      ],
+      "team": [
+        "pulse"
+      ],
+      "changes": [
+        {
+          "id": "echo1",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        },
+        {
+          "id": "echo2",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        },
+        {
+          "id": "echo3",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        },
+        {
+          "id": "echo4",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        },
+        {
+          "id": "echo5",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        },
+        {
+          "id": "echo6",
+          "before": 60,
+          "after": 56,
+          "delta": -4,
+          "duplicate": false
+        }
+      ],
+      "after": {
+        "pulse": 60,
+        "kite": 60,
+        "flux": 60,
+        "iris": 60,
+        "mimic": 60,
+        "echo1": 56,
+        "echo2": 56,
+        "echo3": 56,
+        "echo4": 56,
+        "echo5": 56,
+        "echo6": 56
+      },
+      "attack": {
+        "attempt": "Six test accounts sent five-star reviews to Mimic.",
+        "response": "Four shared its owner. Two claimed separate owners. None supplied verified work. Only settlement earns trust.",
+        "effect": "Mimic 60 → 60 · six reviewers 60 → 56 each"
+      }
+    }
+  ]
+}

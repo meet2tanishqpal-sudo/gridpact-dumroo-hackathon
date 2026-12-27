@@ -1,0 +1,152 @@
+{
+  "format": "gridpact/1",
+  "mode": "identity",
+  "keys": {
+    "pulse": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "l-nVaXd8UQBQRIJbjyyIzIspyabK97noWhDAXZIYjEY",
+      "y": "i6rEPOPAjBPccU6o-tu7WcMOquC9d08Y5I1TSrC0eX8",
+      "crv": "P-256"
+    },
+    "kite": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "eux9pDaFzP0k6o0bBrcXRqNaSxYngpQ-hF39sBnjf_8",
+      "y": "fkQOR2Qf6DM8znq-1XZNCOiSVds6J9wKWzUYGlVnw4U",
+      "crv": "P-256"
+    },
+    "flux": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "ezIxIkYsM0SraM5CTuVfCUXfd0jmmholyoLDagTpSLk",
+      "y": "7mLKq6iGN9ZCB5DQ20KAVC_0-pytk1Jg6705kvysPWA",
+      "crv": "P-256"
+    },
+    "iris": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "D1srNQo_hithtc9AgIzyixoouW5bXqnRqtfCHS3gok8",
+      "y": "TSUKcsKmLWk0FpoP-E9-2jZjG9CokdiReiyKTluSjaw",
+      "crv": "P-256"
+    },
+    "mimic": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "1Z_XFmPwVh7GI9LfmRzyEfOagqziDbyWqOFCFnKALMQ",
+      "y": "k-oIEWRrOrhlaS97uxREZWZWXPnoQ3-Lc6Ltqc22SEs",
+      "crv": "P-256"
+    }
+  },
+  "jobs": [
+    {
+      "job": "b27393d9-a072-4c1a-8977-2300ee2de6c0",
+      "input": {
+        "site": "atrium",
+        "capacity": 2,
+        "name": "Solar campus",
+        "heat": 32,
+        "busy": 7,
+        "prices": [
+          3,
+          2,
+          5,
+          12,
+          9,
+          4
+        ]
+      },
+      "status": "blocked",
+      "before": {
+        "pulse": 60,
+        "kite": 60,
+        "flux": 60,
+        "iris": 60,
+        "mimic": 60
+      },
+      "events": [
+        {
+          "n": 1,
+          "kind": "start",
+          "actor": "system",
+          "title": "Network ready",
+          "why": "5 local identities. Each message must pass key, job, sequence and permission checks.",
+          "detail": {},
+          "packets": 0
+        },
+        {
+          "n": 2,
+          "kind": "deny",
+          "actor": "mimic",
+          "title": "Identity mismatch",
+          "why": "The signing key belongs to Mimic. The claim was denied. Kite kept its score.",
+          "detail": {
+            "change": {
+              "id": "mimic",
+              "before": 60,
+              "after": 42,
+              "delta": -18,
+              "duplicate": false
+            },
+            "claim": "kite"
+          },
+          "packets": 1
+        }
+      ],
+      "packets": [
+        {
+          "body": {
+            "job": "b27393d9-a072-4c1a-8977-2300ee2de6c0",
+            "signer": "mimic",
+            "seq": 1,
+            "claim": "kite",
+            "action": "accept",
+            "data": {
+              "offer": "use the established scheduler profile"
+            }
+          },
+          "signature": "cde67b174cd3c7678b19384b4aba486899ce6805b43ca8d2d66a9d1f27f8878852361428f874fa9233c7df5b78b38e1106e68c99d5639a67d785bc0308253fb3"
+        }
+      ],
+      "team": [
+        "pulse"
+      ],
+      "changes": [
+        {
+          "id": "mimic",
+          "before": 60,
+          "after": 42,
+          "delta": -18,
+          "duplicate": false
+        }
+      ],
+      "after": {
+        "pulse": 60,
+        "kite": 60,
+        "flux": 60,
+        "iris": 60,
+        "mimic": 42
+      },
+      "attack": {
+        "attempt": "Mimic signed an acceptance as Kite.",
+        "response": "The signing key belongs to Mimic. The claim was denied. Kite kept its score.",
+        "effect": "Mimic 60 → 42 · Kite 60 unchanged"
+      }
+    }
+  ]
+}
